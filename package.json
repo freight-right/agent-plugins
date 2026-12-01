@@ -1,6 +1,6 @@
 {
   "name": "freightright-agent-plugins",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Validation for the Freight Right agent plugins marketplace.",
   "license": "MIT",

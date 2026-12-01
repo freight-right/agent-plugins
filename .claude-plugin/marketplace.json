@@ -6,7 +6,7 @@
     "url": "https://www.freightright.com"
   },
   "description": "Agent plugins for the Freight Right freight forwarding platform.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "plugins": [
     {
       "name": "freightright",

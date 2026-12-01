@@ -5,6 +5,16 @@ All notable changes to this plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-01
+
+### Changed
+
+- `delivery_service_level` takes `THRESHOLD` on `freightright_get_instant_rates`,
+  `freightright_preview_rate_request` and `freightright_submit_rate_request`: into the entrance, the first room
+  available, with a liftgate and inside delivery added for you. It is offered for a US home, business or school,
+  like `CURBSIDE`; at a US home a home delivery carrier prices it too, and its offer names `THRESHOLD`. Contract,
+  mocks and the eval tool list refreshed; still forty tools.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added
