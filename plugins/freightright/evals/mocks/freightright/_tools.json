@@ -1780,6 +1780,7 @@
                 "enum": [
                   "DEFAULT",
                   "CURBSIDE",
+                  "THRESHOLD",
                   "ROOM_OF_CHOICE",
                   "WHITE_GLOVE"
                 ],
@@ -1790,7 +1791,7 @@
               }
             ],
             "default": null,
-            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL (any level), BUSINESS or SCHOOL (DEFAULT or CURBSIDE) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (room of choice plus 30 minutes of light assembly — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request). An offer of a home delivery carrier names the level it delivers and what that level includes."
+            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL (any level), BUSINESS or SCHOOL (DEFAULT, CURBSIDE or THRESHOLD) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · THRESHOLD (into the entrance, the first room available — a liftgate and inside delivery are added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (room of choice plus 30 minutes of light assembly — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request). An offer of a home delivery carrier names the level it delivers and what that level includes."
           },
           "billing_organization_id": {
             "anyOf": [
@@ -4427,6 +4428,7 @@
                 "enum": [
                   "DEFAULT",
                   "CURBSIDE",
+                  "THRESHOLD",
                   "ROOM_OF_CHOICE",
                   "WHITE_GLOVE"
                 ],
@@ -4437,7 +4439,7 @@
               }
             ],
             "default": null,
-            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL (any level), BUSINESS or SCHOOL (DEFAULT or CURBSIDE) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (room of choice plus 30 minutes of light assembly — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request). An offer of a home delivery carrier names the level it delivers and what that level includes."
+            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL (any level), BUSINESS or SCHOOL (DEFAULT, CURBSIDE or THRESHOLD) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · THRESHOLD (into the entrance, the first room available — a liftgate and inside delivery are added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (room of choice plus 30 minutes of light assembly — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request). An offer of a home delivery carrier names the level it delivers and what that level includes."
           },
           "rate_call_id": {
             "anyOf": [
@@ -5448,6 +5450,7 @@
                 "enum": [
                   "DEFAULT",
                   "CURBSIDE",
+                  "THRESHOLD",
                   "ROOM_OF_CHOICE",
                   "WHITE_GLOVE"
                 ],
@@ -5458,7 +5461,7 @@
               }
             ],
             "default": null,
-            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL (any level), BUSINESS or SCHOOL (DEFAULT or CURBSIDE) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (room of choice plus 30 minutes of light assembly — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request). An offer of a home delivery carrier names the level it delivers and what that level includes."
+            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL (any level), BUSINESS or SCHOOL (DEFAULT, CURBSIDE or THRESHOLD) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · THRESHOLD (into the entrance, the first room available — a liftgate and inside delivery are added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (room of choice plus 30 minutes of light assembly — a home only; priced instantly only from a US door to a US home by LTL, anywhere else ask for a quote request). An offer of a home delivery carrier names the level it delivers and what that level includes."
           },
           "rate_call_id": {
             "anyOf": [
