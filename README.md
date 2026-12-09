@@ -280,6 +280,11 @@ No tool in this plugin books freight. The booking tools write a pending record a
 Only the customer, signed in to Freight Right in their own browser, can submit it there. Afterwards the assistant can
 read what they decided.
 
+Some bookings must be paid by card. Such a booking is not prepared at all: the booking tool answers
+`payment_method_required` with the page in Shipment Manager where the customer books it with their card, and no
+pending record is written. A card is given by the customer alone, on Freight Right's own pages: no tool here takes
+card details, and an assistant never asks for them.
+
 A booking can carry its pickup and delivery details. The customer sees all of them on that page and ticks two
 statements no assistant can make for them. Once a booking is requested, the assistant can change those details
 while it is under review: that change is saved at once and books nothing.

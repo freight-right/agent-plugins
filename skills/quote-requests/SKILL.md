@@ -146,6 +146,9 @@ Never both, never neither. `origin`, `destination` and `mode` look optional in t
 Submitting an identical request again within **30 days** returns the first one rather than creating a second. That
 is a safeguard, not a way to poll.
 
+A `QUOTED` request whose booking must be paid by card is booked by the customer on its quote's page in Shipment
+Manager, with their card: nothing here takes a card. The `booking-handoff` skill says how a prepare tool reports it.
+
 `freightright_list_quotes` is the index across everything — quotes from the portal, from quote requests and from
 instant bookings.
 
