@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "freight-right/fr-mcp",
-    "revision": "18e68cfe967bcf2ced7be87496fdb49dea2e1885"
+    "revision": "de5e73be7073de3f6d643b3a6dc494c751e84a8d"
   },
   "tools": [
     {
@@ -1781,7 +1781,7 @@
               }
             ],
             "default": null,
-            "description": "Extra services where the goods are collected; needs a DOOR origin. LIFTGATE (the truck needs a lift at that end — no loading dock or forklift there) · RESIDENTIAL (a home or a residential street rather than a commercial address) · LIMITED_ACCESS (a site a truck reaches with difficulty — a school, a farm, a construction site, a military base) · INSIDE (the driver carries the goods inside, past the threshold) · APPOINTMENT (the carrier must book a time slot before arriving). FCL accepts RESIDENTIAL only. An LTL offer is returned only if the carrier prices every one requested."
+            "description": "Extra services where the goods are collected; needs a DOOR origin. LIFTGATE (the truck needs a lift at that end — no loading dock or forklift there) · RESIDENTIAL (a home or a residential street rather than a commercial address) · LIMITED_ACCESS (a site a regular freight truck can't reach freely or that needs security clearance, for example schools and universities, military bases, places of worship, prisons, hospitals, hotels, shopping malls, government buildings, farms, construction sites, storage units and any gated or secured site) · INSIDE (the driver carries the goods inside, past the threshold) · APPOINTMENT (the carrier must book a time slot before arriving). FCL accepts RESIDENTIAL only. An LTL offer is returned only if the carrier prices every one requested."
           },
           "delivery_accessorials": {
             "anyOf": [
@@ -1853,6 +1853,7 @@
                   "CURBSIDE",
                   "THRESHOLD",
                   "ROOM_OF_CHOICE",
+                  "WG_REMOVAL",
                   "WHITE_GLOVE"
                 ],
                 "type": "string"
@@ -1862,7 +1863,7 @@
               }
             ],
             "default": null,
-            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL or BUSINESS (any level) or SCHOOL (DEFAULT, CURBSIDE or THRESHOLD) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · THRESHOLD (into the entrance, the first room available — a liftgate and inside delivery are added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (room of choice plus 30 minutes of light assembly — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request). A home delivery carrier is asked from CURBSIDE up, from any door pickup but a CFS; its offer names the level it delivers and what that level includes."
+            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL or BUSINESS (any level) or SCHOOL (DEFAULT, CURBSIDE or THRESHOLD) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · THRESHOLD (into the entrance, the first room available — a liftgate and inside delivery are added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request) · WG_REMOVAL (White Glove - Package Removal: room of choice plus debris removal, no assembly — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (White Glove - Light Assembly: room of choice plus 30 minutes of light assembly — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request). A home delivery carrier is asked from CURBSIDE up, from any door pickup but a CFS; its offer names the level it delivers and what that level includes."
           },
           "billing_organization_id": {
             "anyOf": [
@@ -2908,7 +2909,7 @@
     },
     {
       "name": "freightright_prepare_instant_booking",
-      "description": "Prepare a booking of one offer from a price check and return a link the CUSTOMER opens to confirm it. NOTHING IS BOOKED BY THIS TOOL: no assistant can submit a booking — only the customer, signed in to Freight Right, can, by clicking on that page. Give them the link and tell them what it will book. Needs the `pricing_id` and the `offer_id` of an offer that is still bookable: a price check without `bookable_until`, or whose `bookable_until` has passed, is refused and nothing is prepared. The price, the carrier and the terms are taken from that offer as it was shown, and Freight Right refuses the booking if anything about it has changed since. The link lasts up to 30 minutes, or until the offer stops being bookable, whichever is sooner; preparing the same PENDING booking again returns the same link and does not extend it. Afterwards, read freightright_get_booking_operation to see what the customer decided. PICKUP AND DELIVERY DETAILS (`pickup`, `delivery`, `references`, `load`) are optional: give what the customer told you, never a guess. Freight Right checks them before any link is made and names a field that is missing or not valid (nothing is prepared then). The customer is shown ALL the details that will be on file and ticks two statements you cannot make for them: that the load is final, and that the details are accurate. Leave out what you do not know: an EMPTY text erases what is on file for that field. A pickup date or a window can be replaced here but not removed. On a Freight Right administrator's connection the details are saved as STAFF entries: nothing is required, the page asks for no statements, and they are never the customer's confirmation.",
+      "description": "Prepare a booking of one offer from a price check and return a link the CUSTOMER opens to confirm it. NOTHING IS BOOKED BY THIS TOOL: no assistant can submit a booking — only the customer, signed in to Freight Right, can, by clicking on that page. Give them the link and tell them what it will book. Needs the `pricing_id` and the `offer_id` of an offer that is still bookable: a price check without `bookable_until`, or whose `bookable_until` has passed, is refused and nothing is prepared. The price, the carrier and the terms are taken from that offer as it was shown, and Freight Right refuses the booking if anything about it has changed since. The link lasts up to 30 minutes, or until the offer stops being bookable, whichever is sooner; preparing the same PENDING booking again returns the same link and does not extend it. Afterwards, read freightright_get_booking_operation to see what the customer decided. A BOOKING THAT MUST BE PAID BY CARD is never prepared: a card can only be given by the customer on Freight Right's own pages. The tool then refuses (`payment_method_required`), prepares nothing and says where the customer books it themselves in Shipment Manager: tell them that, give them the link, and do not try again. PICKUP AND DELIVERY DETAILS (`pickup`, `delivery`, `references`, `load`) are optional: give what the customer told you, never a guess. Freight Right checks them before any link is made and names a field that is missing or not valid (nothing is prepared then). The customer is shown ALL the details that will be on file and ticks two statements you cannot make for them: that the load is final, and that the details are accurate. Leave out what you do not know: an EMPTY text erases what is on file for that field. A pickup date or a window can be replaced here but not removed. On a Freight Right administrator's connection the details are saved as STAFF entries: nothing is required, the page asks for no statements, and they are never the customer's confirmation.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2966,7 +2967,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "At a door: the facility name or owner. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
+                    "description": "At a door: the company or facility at the address, or at a home the resident; at a business it cannot be the contact's name. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
                   },
                   "street": {
                     "anyOf": [
@@ -2992,7 +2993,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Who to ask for at the facility. Required at a door."
+                    "description": "Who to ask for. Required at a door."
                   },
                   "phone_number": {
                     "anyOf": [
@@ -3018,7 +3019,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Optional."
+                    "description": "Required at a residential door delivery, which the carrier schedules by e-mail; optional elsewhere."
                   },
                   "notes": {
                     "anyOf": [
@@ -3044,7 +3045,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. A DELIVERY window is the customer's preference, not a guarantee: say so."
+                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. Required at a door pickup: the hours the freight can be picked up. A DELIVERY window is the customer's preference, not a guarantee: say so."
                   },
                   "window_until": {
                     "anyOf": [
@@ -3092,7 +3093,7 @@
               }
             ],
             "default": null,
-            "description": "Where the freight is collected. At a DOOR: the facility (name, street, contact name, phone are required; pickup date or ready-now and a window are optional). At a PORT: the shipper (name and phone)."
+            "description": "Where the freight is collected. At a DOOR: the company or facility, or at a home the resident (name, street, contact name, phone and a pickup window are required; pickup date or ready-now is optional). At a PORT: the shipper (name and phone)."
           },
           "delivery": {
             "anyOf": [
@@ -3111,7 +3112,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "At a door: the facility name or owner. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
+                    "description": "At a door: the company or facility at the address, or at a home the resident; at a business it cannot be the contact's name. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
                   },
                   "street": {
                     "anyOf": [
@@ -3137,7 +3138,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Who to ask for at the facility. Required at a door."
+                    "description": "Who to ask for. Required at a door."
                   },
                   "phone_number": {
                     "anyOf": [
@@ -3163,7 +3164,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Optional."
+                    "description": "Required at a residential door delivery, which the carrier schedules by e-mail; optional elsewhere."
                   },
                   "notes": {
                     "anyOf": [
@@ -3189,7 +3190,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. A DELIVERY window is the customer's preference, not a guarantee: say so."
+                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. Required at a door pickup: the hours the freight can be picked up. A DELIVERY window is the customer's preference, not a guarantee: say so."
                   },
                   "window_until": {
                     "anyOf": [
@@ -3237,7 +3238,7 @@
               }
             ],
             "default": null,
-            "description": "Where the freight is delivered. At a DOOR: the facility (name, street, contact name, phone are required; a window is optional and is a preference, not a guarantee). At a PORT: the consignee (name and phone). `date` and `ready_now` are for pickup only."
+            "description": "Where the freight is delivered. At a DOOR: the company or facility, or at a home the resident (name, street, contact name, phone are required, and an e-mail at a residential delivery; a window is optional and is a preference, not a guarantee). At a PORT: the consignee (name and phone). `date` and `ready_now` are for pickup only."
           },
           "references": {
             "anyOf": [
@@ -3257,6 +3258,19 @@
                     ],
                     "default": null,
                     "description": "Anything the booking team should arrange."
+                  },
+                  "pickup_number": {
+                    "anyOf": [
+                      {
+                        "maxLength": 100,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The number the pickup facility needs to release the freight (its pickup or release number), apart from the PO."
                   },
                   "customer_reference": {
                     "anyOf": [
@@ -3282,7 +3296,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Purchase order number."
+                    "description": "The consignee's purchase order number."
                   },
                   "sales_order": {
                     "anyOf": [
@@ -3408,7 +3422,7 @@
     },
     {
       "name": "freightright_prepare_rate_request_booking",
-      "description": "Prepare a booking of the offer on a QUOTED quote request and return a link the CUSTOMER opens to confirm it. NOTHING IS BOOKED BY THIS TOOL: only the customer, signed in to Freight Right, can submit it. Read the quote request first with freightright_get_rate_request; pass its id and the `offer_id` of the offer to book. Freight Right refuses the booking if the offer changed since it was read. The link lasts up to 30 minutes; preparing the same pending booking again returns the same link and does not extend it. Afterwards, read freightright_get_booking_operation to see what the customer decided. Only the account that created the request, a current member of the organization it is billed to, or an address Freight Right shared its quote with can book it: when the quote request says `may_book: false` this tool refuses, so read it first and do not offer to book what the user cannot. PICKUP AND DELIVERY DETAILS (`pickup`, `delivery`, `references`, `load`) are optional: give what the customer told you, never a guess. Freight Right checks them before any link is made and names a field that is missing or not valid (nothing is prepared then). The customer is shown ALL the details that will be on file and ticks two statements you cannot make for them: that the load is final, and that the details are accurate. Leave out what you do not know: an EMPTY text erases what is on file for that field. A pickup date or a window can be replaced here but not removed. On a Freight Right administrator's connection the details are saved as STAFF entries: nothing is required, the page asks for no statements, and they are never the customer's confirmation. Details our team already entered stay as they are unless you give another value for a field.",
+      "description": "Prepare a booking of the offer on a QUOTED quote request and return a link the CUSTOMER opens to confirm it. NOTHING IS BOOKED BY THIS TOOL: only the customer, signed in to Freight Right, can submit it. Read the quote request first with freightright_get_rate_request; pass its id and the `offer_id` of the offer to book. Freight Right refuses the booking if the offer changed since it was read. The link lasts up to 30 minutes; preparing the same pending booking again returns the same link and does not extend it. Afterwards, read freightright_get_booking_operation to see what the customer decided. Only the account that created the request, a current member of the organization it is billed to, or an address Freight Right shared its quote with can book it: when the quote request says `may_book: false` this tool refuses, so read it first and do not offer to book what the user cannot. A BOOKING THAT MUST BE PAID BY CARD is never prepared: a card can only be given by the customer on Freight Right's own pages. The tool then refuses (`payment_method_required`), prepares nothing and says where the customer books it themselves in Shipment Manager: tell them that, give them the link, and do not try again. PICKUP AND DELIVERY DETAILS (`pickup`, `delivery`, `references`, `load`) are optional: give what the customer told you, never a guess. Freight Right checks them before any link is made and names a field that is missing or not valid (nothing is prepared then). The customer is shown ALL the details that will be on file and ticks two statements you cannot make for them: that the load is final, and that the details are accurate. Leave out what you do not know: an EMPTY text erases what is on file for that field. A pickup date or a window can be replaced here but not removed. On a Freight Right administrator's connection the details are saved as STAFF entries: nothing is required, the page asks for no statements, and they are never the customer's confirmation. Details our team already entered stay as they are unless you give another value for a field.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3466,7 +3480,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "At a door: the facility name or owner. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
+                    "description": "At a door: the company or facility at the address, or at a home the resident; at a business it cannot be the contact's name. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
                   },
                   "street": {
                     "anyOf": [
@@ -3492,7 +3506,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Who to ask for at the facility. Required at a door."
+                    "description": "Who to ask for. Required at a door."
                   },
                   "phone_number": {
                     "anyOf": [
@@ -3518,7 +3532,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Optional."
+                    "description": "Required at a residential door delivery, which the carrier schedules by e-mail; optional elsewhere."
                   },
                   "notes": {
                     "anyOf": [
@@ -3544,7 +3558,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. A DELIVERY window is the customer's preference, not a guarantee: say so."
+                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. Required at a door pickup: the hours the freight can be picked up. A DELIVERY window is the customer's preference, not a guarantee: say so."
                   },
                   "window_until": {
                     "anyOf": [
@@ -3592,7 +3606,7 @@
               }
             ],
             "default": null,
-            "description": "Where the freight is collected. At a DOOR: the facility (name, street, contact name, phone are required; pickup date or ready-now and a window are optional). At a PORT: the shipper (name and phone)."
+            "description": "Where the freight is collected. At a DOOR: the company or facility, or at a home the resident (name, street, contact name, phone and a pickup window are required; pickup date or ready-now is optional). At a PORT: the shipper (name and phone)."
           },
           "delivery": {
             "anyOf": [
@@ -3611,7 +3625,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "At a door: the facility name or owner. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
+                    "description": "At a door: the company or facility at the address, or at a home the resident; at a business it cannot be the contact's name. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
                   },
                   "street": {
                     "anyOf": [
@@ -3637,7 +3651,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Who to ask for at the facility. Required at a door."
+                    "description": "Who to ask for. Required at a door."
                   },
                   "phone_number": {
                     "anyOf": [
@@ -3663,7 +3677,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Optional."
+                    "description": "Required at a residential door delivery, which the carrier schedules by e-mail; optional elsewhere."
                   },
                   "notes": {
                     "anyOf": [
@@ -3689,7 +3703,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. A DELIVERY window is the customer's preference, not a guarantee: say so."
+                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. Required at a door pickup: the hours the freight can be picked up. A DELIVERY window is the customer's preference, not a guarantee: say so."
                   },
                   "window_until": {
                     "anyOf": [
@@ -3737,7 +3751,7 @@
               }
             ],
             "default": null,
-            "description": "Where the freight is delivered. At a DOOR: the facility (name, street, contact name, phone are required; a window is optional and is a preference, not a guarantee). At a PORT: the consignee (name and phone). `date` and `ready_now` are for pickup only."
+            "description": "Where the freight is delivered. At a DOOR: the company or facility, or at a home the resident (name, street, contact name, phone are required, and an e-mail at a residential delivery; a window is optional and is a preference, not a guarantee). At a PORT: the consignee (name and phone). `date` and `ready_now` are for pickup only."
           },
           "references": {
             "anyOf": [
@@ -3757,6 +3771,19 @@
                     ],
                     "default": null,
                     "description": "Anything the booking team should arrange."
+                  },
+                  "pickup_number": {
+                    "anyOf": [
+                      {
+                        "maxLength": 100,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The number the pickup facility needs to release the freight (its pickup or release number), apart from the PO."
                   },
                   "customer_reference": {
                     "anyOf": [
@@ -3782,7 +3809,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Purchase order number."
+                    "description": "The consignee's purchase order number."
                   },
                   "sales_order": {
                     "anyOf": [
@@ -4607,7 +4634,7 @@
               }
             ],
             "default": null,
-            "description": "Extra services where the goods are collected; needs a DOOR origin. LIFTGATE (the truck needs a lift at that end — no loading dock or forklift there) · RESIDENTIAL (a home or a residential street rather than a commercial address) · LIMITED_ACCESS (a site a truck reaches with difficulty — a school, a farm, a construction site, a military base) · INSIDE (the driver carries the goods inside, past the threshold) · APPOINTMENT (the carrier must book a time slot before arriving). FCL accepts RESIDENTIAL only. An LTL offer is returned only if the carrier prices every one requested."
+            "description": "Extra services where the goods are collected; needs a DOOR origin. LIFTGATE (the truck needs a lift at that end — no loading dock or forklift there) · RESIDENTIAL (a home or a residential street rather than a commercial address) · LIMITED_ACCESS (a site a regular freight truck can't reach freely or that needs security clearance, for example schools and universities, military bases, places of worship, prisons, hospitals, hotels, shopping malls, government buildings, farms, construction sites, storage units and any gated or secured site) · INSIDE (the driver carries the goods inside, past the threshold) · APPOINTMENT (the carrier must book a time slot before arriving). FCL accepts RESIDENTIAL only. An LTL offer is returned only if the carrier prices every one requested."
           },
           "delivery_accessorials": {
             "anyOf": [
@@ -4679,6 +4706,7 @@
                   "CURBSIDE",
                   "THRESHOLD",
                   "ROOM_OF_CHOICE",
+                  "WG_REMOVAL",
                   "WHITE_GLOVE"
                 ],
                 "type": "string"
@@ -4688,7 +4716,7 @@
               }
             ],
             "default": null,
-            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL or BUSINESS (any level) or SCHOOL (DEFAULT, CURBSIDE or THRESHOLD) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · THRESHOLD (into the entrance, the first room available — a liftgate and inside delivery are added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (room of choice plus 30 minutes of light assembly — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request). A home delivery carrier is asked from CURBSIDE up, from any door pickup but a CFS; its offer names the level it delivers and what that level includes."
+            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL or BUSINESS (any level) or SCHOOL (DEFAULT, CURBSIDE or THRESHOLD) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · THRESHOLD (into the entrance, the first room available — a liftgate and inside delivery are added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request) · WG_REMOVAL (White Glove - Package Removal: room of choice plus debris removal, no assembly — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (White Glove - Light Assembly: room of choice plus 30 minutes of light assembly — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request). A home delivery carrier is asked from CURBSIDE up, from any door pickup but a CFS; its offer names the level it delivers and what that level includes."
           },
           "rate_call_id": {
             "anyOf": [
@@ -4991,7 +5019,7 @@
     },
     {
       "name": "freightright_submit_rate_request",
-      "description": "Ask Freight Right to quote a shipment: our pricing team is notified and the customer gets a confirmation e-mail. Use it when there is no instant price (full truckload, Mexico trucking, a lane or cargo the instant rates do not cover, Room of choice or White glove off a US-to-US LTL lane) or when the user wants our team to look at it — and only when the user has asked for it: WHETHER YOUR USER IS ASKED TO CONFIRM BEFORE THIS IS SENT DEPENDS ON THEIR ASSISTANT SETTINGS, NOT ON FREIGHT RIGHT. Show freightright_preview_rate_request first if you want them to see it. Give either the shipment (`mode`, `origin`, `destination`, cargo) or the `rate_call_id` of an earlier price check. Sending the identical request again within 30 days returns the first one instead of creating a second; change the note to ask for something different. The answer is PENDING: read it later with freightright_get_rate_request.",
+      "description": "Ask Freight Right to quote a shipment: our pricing team is notified and the customer gets a confirmation e-mail. Use it when there is no instant price (full truckload, Mexico trucking, a lane or cargo the instant rates do not cover, Room of choice or a White Glove level off a US-to-US LTL lane) or when the user wants our team to look at it — and only when the user has asked for it: WHETHER YOUR USER IS ASKED TO CONFIRM BEFORE THIS IS SENT DEPENDS ON THEIR ASSISTANT SETTINGS, NOT ON FREIGHT RIGHT. Show freightright_preview_rate_request first if you want them to see it. Give either the shipment (`mode`, `origin`, `destination`, cargo) or the `rate_call_id` of an earlier price check. Sending the identical request again within 30 days returns the first one instead of creating a second; change the note to ask for something different. The answer is PENDING: read it later with freightright_get_rate_request.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -5690,7 +5718,7 @@
               }
             ],
             "default": null,
-            "description": "Extra services where the goods are collected; needs a DOOR origin. LIFTGATE (the truck needs a lift at that end — no loading dock or forklift there) · RESIDENTIAL (a home or a residential street rather than a commercial address) · LIMITED_ACCESS (a site a truck reaches with difficulty — a school, a farm, a construction site, a military base) · INSIDE (the driver carries the goods inside, past the threshold) · APPOINTMENT (the carrier must book a time slot before arriving). FCL accepts RESIDENTIAL only. An LTL offer is returned only if the carrier prices every one requested."
+            "description": "Extra services where the goods are collected; needs a DOOR origin. LIFTGATE (the truck needs a lift at that end — no loading dock or forklift there) · RESIDENTIAL (a home or a residential street rather than a commercial address) · LIMITED_ACCESS (a site a regular freight truck can't reach freely or that needs security clearance, for example schools and universities, military bases, places of worship, prisons, hospitals, hotels, shopping malls, government buildings, farms, construction sites, storage units and any gated or secured site) · INSIDE (the driver carries the goods inside, past the threshold) · APPOINTMENT (the carrier must book a time slot before arriving). FCL accepts RESIDENTIAL only. An LTL offer is returned only if the carrier prices every one requested."
           },
           "delivery_accessorials": {
             "anyOf": [
@@ -5762,6 +5790,7 @@
                   "CURBSIDE",
                   "THRESHOLD",
                   "ROOM_OF_CHOICE",
+                  "WG_REMOVAL",
                   "WHITE_GLOVE"
                 ],
                 "type": "string"
@@ -5771,7 +5800,7 @@
               }
             ],
             "default": null,
-            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL or BUSINESS (any level) or SCHOOL (DEFAULT, CURBSIDE or THRESHOLD) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · THRESHOLD (into the entrance, the first room available — a liftgate and inside delivery are added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (room of choice plus 30 minutes of light assembly — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request). A home delivery carrier is asked from CURBSIDE up, from any door pickup but a CFS; its offer names the level it delivers and what that level includes."
+            "description": "How far the goods go at a US delivery. REQUIRED for LTL, LCL and AIR when `delivery_location_type` is RESIDENTIAL or BUSINESS (any level) or SCHOOL (DEFAULT, CURBSIDE or THRESHOLD) at a US DOOR; refused anywhere else. Ask the customer which they want rather than guess. DEFAULT (back of the truck — the receiver has a dock and no liftgate is used) · CURBSIDE (to the curb or into the garage — a liftgate is added) · THRESHOLD (into the entrance, the first room available — a liftgate and inside delivery are added) · ROOM_OF_CHOICE (delivered to the room the customer chooses — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request) · WG_REMOVAL (White Glove - Package Removal: room of choice plus debris removal, no assembly — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request) · WHITE_GLOVE (White Glove - Light Assembly: room of choice plus 30 minutes of light assembly — a home or a business; priced instantly only from a US door to a US home or business by LTL, anywhere else ask for a quote request). A home delivery carrier is asked from CURBSIDE up, from any door pickup but a CFS; its offer names the level it delivers and what that level includes."
           },
           "rate_call_id": {
             "anyOf": [
@@ -5959,7 +5988,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "At a door: the facility name or owner. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
+                    "description": "At a door: the company or facility at the address, or at a home the resident; at a business it cannot be the contact's name. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
                   },
                   "street": {
                     "anyOf": [
@@ -5985,7 +6014,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Who to ask for at the facility. Required at a door."
+                    "description": "Who to ask for. Required at a door."
                   },
                   "phone_number": {
                     "anyOf": [
@@ -6011,7 +6040,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Optional."
+                    "description": "Required at a residential door delivery, which the carrier schedules by e-mail; optional elsewhere."
                   },
                   "notes": {
                     "anyOf": [
@@ -6037,7 +6066,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. A DELIVERY window is the customer's preference, not a guarantee: say so."
+                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. Required at a door pickup: the hours the freight can be picked up. A DELIVERY window is the customer's preference, not a guarantee: say so."
                   },
                   "window_until": {
                     "anyOf": [
@@ -6085,7 +6114,7 @@
               }
             ],
             "default": null,
-            "description": "Where the freight is collected. At a DOOR: the facility (name, street, contact name, phone are required; pickup date or ready-now and a window are optional). At a PORT: the shipper (name and phone)."
+            "description": "Where the freight is collected. At a DOOR: the company or facility, or at a home the resident (name, street, contact name, phone and a pickup window are required; pickup date or ready-now is optional). At a PORT: the shipper (name and phone)."
           },
           "delivery": {
             "anyOf": [
@@ -6104,7 +6133,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "At a door: the facility name or owner. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
+                    "description": "At a door: the company or facility at the address, or at a home the resident; at a business it cannot be the contact's name. At a port: the shipper (pickup) or the consignee (delivery). Required for a booking."
                   },
                   "street": {
                     "anyOf": [
@@ -6130,7 +6159,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Who to ask for at the facility. Required at a door."
+                    "description": "Who to ask for. Required at a door."
                   },
                   "phone_number": {
                     "anyOf": [
@@ -6156,7 +6185,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Optional."
+                    "description": "Required at a residential door delivery, which the carrier schedules by e-mail; optional elsewhere."
                   },
                   "notes": {
                     "anyOf": [
@@ -6182,7 +6211,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. A DELIVERY window is the customer's preference, not a guarantee: say so."
+                    "description": "Start of the pickup or delivery window, local time, on the hour or the half hour (HH:MM, 24-hour). Give it together with `window_until`, at a door only. Required at a door pickup: the hours the freight can be picked up. A DELIVERY window is the customer's preference, not a guarantee: say so."
                   },
                   "window_until": {
                     "anyOf": [
@@ -6230,7 +6259,7 @@
               }
             ],
             "default": null,
-            "description": "Where the freight is delivered. At a DOOR: the facility (name, street, contact name, phone are required; a window is optional and is a preference, not a guarantee). At a PORT: the consignee (name and phone). `date` and `ready_now` are for pickup only."
+            "description": "Where the freight is delivered. At a DOOR: the company or facility, or at a home the resident (name, street, contact name, phone are required, and an e-mail at a residential delivery; a window is optional and is a preference, not a guarantee). At a PORT: the consignee (name and phone). `date` and `ready_now` are for pickup only."
           },
           "references": {
             "anyOf": [
@@ -6250,6 +6279,19 @@
                     ],
                     "default": null,
                     "description": "Anything the booking team should arrange."
+                  },
+                  "pickup_number": {
+                    "anyOf": [
+                      {
+                        "maxLength": 100,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The number the pickup facility needs to release the freight (its pickup or release number), apart from the PO."
                   },
                   "customer_reference": {
                     "anyOf": [
@@ -6275,7 +6317,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Purchase order number."
+                    "description": "The consignee's purchase order number."
                   },
                   "sales_order": {
                     "anyOf": [
