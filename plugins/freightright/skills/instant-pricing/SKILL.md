@@ -71,7 +71,8 @@ the earlier result has expired or been evicted and the customer still wants pric
 
 `freightright_get_rate_offers` also pages offers (`offset`) and returns every charge of one offer (`offer_id`).
 
-- An **offer is a price, not a booking**. Nothing is reserved.
+- An **offer is a price, not a booking**. Nothing is reserved, and nothing is charged or held on a card. A booking
+  that must be paid by card is booked by the customer in Shipment Manager: the `booking-handoff` skill says how.
 - It is only valid until its `valid_until`. Never present a price as final after that date.
 - `complete: false` means a source did not answer. No offers with `complete: true` means there is no instant price
   for that lane — offer a quote request.

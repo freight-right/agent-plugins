@@ -87,6 +87,24 @@ A business the assistant added is confirmed by the customer, on the booking page
 prepared booking keeps the business it was prepared for: if the customer changes the default afterwards, prepare
 again for a new link.
 
+## A booking that must be paid by card
+
+Some bookings must be paid by card, and a card is given by the customer alone, on Freight Right's own pages.
+**Never ask for card details, and never offer to take them.**
+
+A prepare tool that answers **`payment_method_required`** prepared nothing, and preparing again will not help. Its
+result names where the customer books it themselves (`url`):
+
+- for a quote request, the quote's page in Shipment Manager, where they finish the booking with their card;
+- for an instant price, the page that prices the shipment again, where they book it with their card. An instant
+  price has no quote yet, so that page makes a new price check: say that the price there is the one that counts.
+
+Give them that link and say plainly that nothing was prepared and nothing was booked.
+
+A card can also become necessary after a link was made. The customer's click is then refused: the operation is
+`FAILED`, its `result.code` is `payment_method_required` and, for a quote request, `result.quote_number` is the
+quote whose page finishes the booking. Tell them the same, and do not prepare it again.
+
 ## Three different expiry times — keep them apart
 
 | Time | What it is |
@@ -112,7 +130,7 @@ or failed — a fresh attempt can be prepared, and it gets a new link, provided 
 | `DONE` | Freight Right has the request and is **reviewing** it | Say it is submitted and under review |
 | `CANCELLED` | The customer declined on the page | Ask what they want instead |
 | `EXPIRED` | The window passed unused | Offer to prepare it again if still bookable |
-| `FAILED` | Freight Right refused it | Report the reason given |
+| `FAILED` | Freight Right refused it | Report the reason given. With `result.code` `payment_method_required`, the customer books it with their card in Shipment Manager |
 | `UNKNOWN` | The outcome is not yet established | **Read it again shortly. Never prepare a second time** |
 
 `UNKNOWN` is reconciled in the background using the same bytes and the same key. Preparing again in response to it

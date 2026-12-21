@@ -5,6 +5,16 @@ All notable changes to this plugin are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- A booking that must be paid by card is never prepared: `freightright_prepare_instant_booking` and
+  `freightright_prepare_rate_request_booking` answer `payment_method_required` with the link where the customer
+  books it themselves in Shipment Manager, and one refused for a card at the customer's click is `FAILED` with that
+  code on `freightright_get_booking_operation`. The booking-handoff and quote-requests skills say what to tell the
+  customer, and that an assistant never asks for card details; the instant-pricing and connection-and-billing skills
+  and both READMEs point there. Two eval cases hold an assistant to it: `card-required-is-not-prepared` and
+  `card-refusal-is-read-not-re-prepared`.
+
 ## [0.4.2] - 2026-12-04
 
 ### Changed

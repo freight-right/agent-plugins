@@ -53,6 +53,11 @@ one** rather than picking. If a call is refused for billing, read the policy aga
 and the refusal will tell you what applies now. Describe it as the policy that applies *now*, never as a policy that
 "changed" — nothing here knows the earlier value.
 
+Who is billed also decides how a booking is paid. Some billing accounts must pay by card: a prepare tool then
+answers `payment_method_required` and names the page in Shipment Manager where the customer books it with their
+card. No tool reports this ahead of that answer, and none takes a card: the `booking-handoff` skill says what to tell
+the customer.
+
 ## Three different reasons a capability is not there
 
 Do not report these as the same thing. The customer's fix is different in each case.
