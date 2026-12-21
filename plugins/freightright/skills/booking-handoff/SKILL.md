@@ -45,17 +45,18 @@ for that field.
 
 | Part | What it holds |
 |---|---|
-| `pickup`, `delivery` at a door | The facility: `name`, `street`, `contact_name` and `phone_number` are required; `email`, `notes` and a window (`window_from` and `window_until` together, on the hour or the half hour) are optional |
+| `pickup`, `delivery` at a door | The company or facility at the address, or at a home the resident (at a business `name` is never the contact's name): `name`, `street`, `contact_name` and `phone_number` are required. A pickup also needs a window (`window_from` and `window_until` together, on the hour or the half hour): the hours the freight can be picked up; at a delivery it is optional. `email` is required at a residential delivery and optional elsewhere; `notes` are optional |
 | `pickup`, `delivery` at a port | The shipper or the consignee: `name` and `phone_number` |
 | `pickup` only | `date` (a weekday that is not a holiday and not in the past) or `ready_now` |
-| `references` | `customer_reference`, `po_number`, `sales_order`, `account_number`, `special_instructions`, all optional |
+| `references` | `customer_reference`, `po_number` (the consignee's purchase order), `pickup_number` (the number the pickup facility needs to release the freight), `sales_order`, `account_number`, `special_instructions`, all optional |
 | `load` | `commodity`, `pieces`, `condition` (`NEW` or `USED_HOUSEHOLD`) and `hazmat`: ask the customer, never assume |
 
 Every stop needs a phone number, kept exactly as the customer gives it, with or without a country code. An e-mail
-address is optional. The street must be inside the postal area the price was given for: another ZIP needs a new
-price. A delivery window is the customer's preference, not a guarantee, so say so. The size and weight are the ones
-the price was given for and cannot be changed here, and `hazmat: true` on a price given without hazardous goods is
-refused: that freight needs a new price.
+address is required at a residential delivery, which the carrier schedules by e-mail, and optional elsewhere. The
+street must be inside the postal area the price was given for: another ZIP needs a new price. A delivery window is
+the customer's preference, not a guarantee, so say so. The size and weight are the ones the price was given for and
+cannot be changed here, and `hazmat: true` on a price given without hazardous goods is refused: that freight needs a
+new price.
 
 Freight Right checks the details before any link is made. A field that is missing or not valid comes back by name
 and **nothing is prepared**: ask the customer for that field and prepare again. For a quote request, details Freight

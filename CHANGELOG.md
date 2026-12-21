@@ -5,6 +5,8 @@ All notable changes to this plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-21
+
 ### Changed
 
 - A booking that must be paid by card is never prepared: `freightright_prepare_instant_booking` and
@@ -14,6 +16,17 @@ All notable changes to this plugin are documented here. The format follows
   customer, and that an assistant never asks for card details; the instant-pricing and connection-and-billing skills
   and both READMEs point there. Two eval cases hold an assistant to it: `card-required-is-not-prepared` and
   `card-refusal-is-read-not-re-prepared`.
+- `delivery_service_level` takes `WG_REMOVAL` on `freightright_get_instant_rates`,
+  `freightright_preview_rate_request` and `freightright_submit_rate_request`: White Glove - Package Removal, room of
+  choice plus debris removal and no assembly, at a home or a business. It is priced instantly only from a US door to
+  a US home or business by LTL; anywhere else it needs a quote request. `WHITE_GLOVE` is now named White Glove - Light
+  Assembly, and `LIMITED_ACCESS` names the sites it covers.
+- Booking details on `freightright_prepare_instant_booking`, `freightright_prepare_rate_request_booking` and
+  `freightright_update_booking_details`: a door pickup needs a window, the hours the freight can be picked up; a
+  residential delivery needs an e-mail, which the carrier schedules by; at a door `name` is the company or facility,
+  or at a home the resident, and at a business never the contact's name. `references` takes `pickup_number`, the
+  number the pickup facility needs to release the freight. The booking-handoff skill says so. Contract and the eval
+  tool list refreshed; still forty tools.
 
 ## [0.4.2] - 2026-12-04
 
